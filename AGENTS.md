@@ -28,6 +28,7 @@ bun run dev          # dev server on :3000; rebundles when src/ or plugins/ chan
 bun run build        # production bundle → dist/
 bun test             # 250+ tests, pipeline + remark plugins
 bunx tsc --noEmit    # typecheck
+bun run check:template <template.typ> [doc.md]   # compile a template with the site's own compiler
 ```
 
 No linters. CLI has no tests.
@@ -47,6 +48,8 @@ Rules templates must follow:
 - Name only fonts the app can resolve: the self-hosted baseline (Libertinus Serif, DejaVu Sans Mono, committed in `web/fonts/`) or a family in `FONT_URLS`; naming anything else makes every compile warn. When unsure, do not set a font family.
 - Size inline code relative to context (`0.78em`), never an absolute `pt`, or code inside a heading renders at body size.
 - Keep it to one `.typ` file.
+
+**Validate before handing a template over:** `cd web && bun run check:template <template.typ> [document.md]`. It compiles the template alone in plain `typst`, then with your document, `test/example.md` and a document without frontmatter through the **site's pinned WASM compiler** with only the fonts the app loads, and exits 1 on any error. A green local `typst compile` is not that check: the installed CLI can be a newer Typst than the site runs (measured: CLI 0.15.1 against the site's 0.14.2) and it embeds fonts the site does not have. `test/check-template.test.ts` pins it.
 
 A built-in theme (for repo contributors) is a `.typ` file in `web/src/themes/`; see **Adding a theme** below.
 

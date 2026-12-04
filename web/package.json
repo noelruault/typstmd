@@ -12,6 +12,7 @@
     "bench": "bun run test/bench-compile.ts",
     "bench:update": "bun run test/bench-compile.ts --update",
     "bench:report": "bun run test/bench-compile.ts --report",
+    "check:template": "bun run scripts/check-template.ts",
     "gif": "bun run scripts/showcase-gif.ts"
   },
   "dependencies": {
