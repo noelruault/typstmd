@@ -831,6 +831,7 @@ document.addEventListener("dragover", (e) => {
   e.preventDefault();
 });
 
+// Capture phase, and a file drop stops there: CodeMirror's own drop handler otherwise inserts the file's text into the document, so a dropped `.typ` landed in the Markdown as well as in the picker.
 document.addEventListener("drop", (e) => {
   e.preventDefault();
   dragCounter = 0;
@@ -838,6 +839,7 @@ document.addEventListener("drop", (e) => {
 
   const file = e.dataTransfer?.files?.[0];
   if (!file) return;
+  e.stopPropagation();
 
   switch (classifyDroppedFile(file.name, file.type)) {
     case "template":
@@ -865,7 +867,7 @@ document.addEventListener("drop", (e) => {
       });
       return;
   }
-});
+}, { capture: true });
 
 showcaseBtn.addEventListener("click", loadShowcase);
 
